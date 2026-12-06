@@ -116,8 +116,8 @@
       color: var(--deep);
       box-shadow: var(--shadow);
     }
-    .portrait-inner .monogram { font-size: 78px; font-weight: 800; letter-spacing: .02em; line-height: 1; }
-    .portrait-inner .monogram-sub { margin-top: 16px; font-size: 11px; letter-spacing: .25em; color: #a35a6b; text-transform: uppercase; }
+    .portrait-inner { overflow: hidden; padding: 0; background: #fff; }
+    .portrait-inner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .portrait-caption { margin-top: 12px; font-size: 12px; color: var(--gray); }
     .profile-info { flex: 1; min-width: 0; padding-top: 4px; }
     .profile-info h3 {
@@ -340,8 +340,7 @@
         <div class="profile-row">
           <div class="portrait">
             <div class="portrait-inner">
-              <span class="monogram">ZH</span>
-              <span class="monogram-sub">RUC · DUT</span>
+              <img src="assets/portrait.jpg" alt="张恒照片">
             </div>
             <div class="portrait-caption">中国人民大学硕士 · 大连理工大学本科</div>
           </div>
@@ -351,7 +350,7 @@
             <p><span class="label">研究方向：</span>政务数字化、政策研究、AI 应用与算法研究、政府事务与公共事务</p>
             <p><span class="label">电子邮箱：</span><a href="mailto:zhhengcs@163.com">zhhengcs@163.com</a></p>
             <p><span class="label">联系电话：</span><a href="tel:+8618201085832">(+86) 182-0108-5832</a></p>
-            <p><span class="label">微信号：</span>zhhengcs</p>
+            <p><span class="label">微信号：</span>Heng41286</p>
             <p class="profile-bio">
               五年中央部委工作经历，塑造了严谨细致的工作作风与高效的沟通协调能力；计算机应用技术硕士背景，
               让我具备逻辑思维与数据驱动意识。既能理解政府治理逻辑与政策语境，也能与技术团队高效对话，
@@ -526,7 +525,7 @@
             </div>
             <div class="contact-row">
               <span class="k">微信号</span>
-              <span class="v">zhhengcs</span>
+              <span class="v">Heng41286</span>
             </div>
           </div>
         </div>
