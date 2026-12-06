@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张恒的个人主页：前中央办公厅秘书局副科长，计算机应用技术硕士，关注政务数字化、政策研究与 AI 应用。">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <title>张恒 · 个人主页</title>
+  <style>
+    :root {
+      --accent: #ae0b2a;
+      --accent-dark: #8c0822;
+      --deep: #5b1a26;
+      --ink: #222222;
+      --gray: #777777;
+      --light-gray: #f7f7f7;
+      --line: #e5e5e5;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(91, 26, 38, 0.10);
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .container { width: min(1170px, calc(100% - 40px)); margin: 0 auto; }
+    .text-center { text-align: center; }
+    .clearfix::after { content: ""; display: table; clear: both; }
+
+    /* ---------- Header（仿参考站：左 Logo + 右侧横向导航） ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 88px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      background: var(--deep);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+    }
+    .brand-text strong { display: block; font-size: 19px; line-height: 1.3; color: var(--deep); }
+    .brand-text small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+    .main-nav ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .main-nav a {
+      display: block;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--ink);
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .main-nav a:hover, .main-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--deep);
+      cursor: pointer;
+    }
+
+    /* ---------- Breadcrumb ---------- */
+    .breadcrumbs { background: var(--light-gray); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .breadcrumbs .container { font-size: 12px; color: var(--gray); }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs span { margin: 0 6px; color: #bbb; }
+
+    /* ---------- Profile（仿人物介绍主体） ---------- */
+    .profile-area { padding: 56px 0 40px; }
+    .profile-row { display: flex; gap: 42px; align-items: flex-start; }
+    .portrait { flex: 0 0 300px; text-align: center; }
+    .portrait-inner {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #f7e3e8 0%, #efcbd3 100%);
+      border: 1px solid #eec6cf;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep);
+      box-shadow: var(--shadow);
+    }
+    .portrait-inner .monogram { font-size: 78px; font-weight: 800; letter-spacing: .02em; line-height: 1; }
+    .portrait-inner .monogram-sub { margin-top: 16px; font-size: 11px; letter-spacing: .25em; color: #a35a6b; text-transform: uppercase; }
+    .portrait-caption { margin-top: 12px; font-size: 12px; color: var(--gray); }
+    .profile-info { flex: 1; min-width: 0; padding-top: 4px; }
+    .profile-info h3 {
+      font-size: 34px;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .profile-info h4 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--gray);
+      margin: 0 0 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-info p { margin: 0 0 8px; }
+    .profile-info .label { color: var(--deep); font-weight: 700; }
+    .profile-bio { margin-top: 22px !important; color: #444; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--deep);
+      background: #fbeeee;
+      border: 1px solid #efcbd3;
+      border-radius: 3px;
+    }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 54px 0; border-top: 1px solid var(--line); }
+    .section:nth-of-type(even) { background: #fffafb; }
+    .feature-head { margin-bottom: 38px; }
+    .feature-head h1 {
+      display: inline-block;
+      font-size: 30px;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      color: var(--deep);
+      border-bottom: 3px double var(--accent);
+    }
+    .feature-head p { margin: 0 auto; max-width: 760px; font-size: 14px; color: var(--gray); }
+
+    /* 研究方向卡片 */
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .research-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      transition: box-shadow .25s, transform .25s, border-color .25s;
+    }
+    .research-card:hover { border-color: #e2a7b4; box-shadow: var(--shadow); transform: translateY(-3px); }
+    .research-card .icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .research-card h3 { margin: 18px 0 10px; font-size: 19px; color: var(--deep); }
+    .research-card p { margin: 0; font-size: 14px; color: #555; }
+
+    /* 发布作品 */
+    .works { display: grid; gap: 16px; }
+    .work-item {
+      display: flex;
+      gap: 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .work-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
+    .work-index {
+      flex: 0 0 42px; height: 42px;
+      display: grid; place-items: center;
+      background: #fbeeee;
+      color: var(--accent);
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .work-body { min-width: 0; }
+    .work-body h3 { margin: 0 0 4px; font-size: 18px; color: var(--deep); }
+    .work-meta { margin: 0 0 6px; font-size: 12px; color: #9b8389; letter-spacing: .02em; }
+    .work-body p { margin: 0; font-size: 14px; color: #555; }
+    .note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: #fff9ec;
+      border: 1px solid #f3e3bd;
+      border-left: 3px solid #d8a12a;
+      border-radius: 3px;
+      font-size: 13px;
+      color: #7a622b;
+    }
+
+    /* 时间线（工作与教育经历） */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: #eec6cf; }
+    .timeline-item { position: relative; padding-bottom: 34px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px; top: 10px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px #f7e3e8;
+    }
+    .timeline-date { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .05em; }
+    .timeline-item h3 { margin: 4px 0 2px; font-size: 19px; color: var(--deep); }
+    .timeline-org { margin: 0 0 10px; font-size: 14px; color: var(--gray); }
+    .timeline-item ul { margin: 0; padding-left: 20px; color: #555; font-size: 14px; }
+    .timeline-item li { margin-bottom: 6px; }
+    .sub-block {
+      margin-top: 30px;
+      padding: 24px 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .sub-block h3 { margin: 0 0 12px; font-size: 18px; color: var(--deep); }
+    .sub-block p { margin: 0 0 10px; font-size: 14px; color: #555; }
+    .sub-block ul { margin: 0; padding-left: 20px; font-size: 14px; color: #555; }
+
+    /* 联系我 */
+    .contact-area { padding: 0 0 60px; border-top: 1px solid var(--line); background: #fffafb; }
+    .contact-panel {
+      margin-top: 54px;
+      background: linear-gradient(135deg, #fdf5f6 0%, #f7e3e8 100%);
+      border: 1px solid #efcbd3;
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 40px 44px;
+    }
+    .contact-panel h2 { margin: 0 0 8px; font-size: 26px; color: var(--deep); }
+    .contact-panel p { margin: 0 0 26px; color: #556; font-size: 14px; }
+    .contact-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-row {
+      background: var(--white);
+      border: 1px solid #efcbd3;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .contact-row:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .contact-row .k { display: block; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .contact-row .v { display: block; font-size: 15px; font-weight: 600; color: var(--deep); overflow-wrap: anywhere; }
+    .contact-row a:hover { color: var(--accent); }
+
+    /* 页脚（仿参考站黑色底栏） */
+    .site-footer { background: #000; border-top: 1px solid #474b5a; padding: 16px 0; }
+    .site-footer p { margin: 0; text-align: center; color: #d4dae3; font-size: 12px; letter-spacing: .03em; }
+    .site-footer a { color: var(--accent); }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 992px) {
+      .header-inner { flex-direction: column; align-items: stretch; padding: 14px 0; gap: 10px; }
+      .main-nav { display: none; }
+      .main-nav.open { display: block; }
+      .main-nav ul { flex-direction: column; }
+      .nav-toggle { display: inline-block; align-self: flex-start; }
+      .profile-row { flex-direction: column; gap: 30px; }
+      .portrait { flex: none; width: 260px; margin: 0 auto; }
+      .card-grid, .contact-rows { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .profile-area { padding-top: 34px; }
+      .profile-info h3 { font-size: 28px; }
+      .card-grid, .contact-rows { grid-template-columns: 1fr; }
+      .work-item { flex-direction: column; gap: 12px; }
+      .contact-panel { padding: 28px 22px; }
+      .feature-head h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">ZH</span>
+        <span class="brand-text"><strong>张恒 · 个人主页</strong><small>Personal Homepage</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航" onclick="document.getElementById('mainNav').classList.toggle('open')">菜单 ☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="站内导航">
+        <ul>
+          <li><a href="#profile" class="active">个人基本信息</a></li>
+          <li><a href="#research">研究方向</a></li>
+          <li><a href="#works">发布作品</a></li>
+          <li><a href="#experience">工作与教育经历</a></li>
+          <li><a href="#contact">联系我</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumbs">
+    <div class="container">当前位置：<a href="#top">首页</a><span>›</span>个人主页</div>
+  </div>
+
+  <main id="top">
+
+    <!-- 个人基本信息 -->
+    <section class="profile-area" id="profile">
+      <div class="container">
+        <div class="profile-row">
+          <div class="portrait">
+            <div class="portrait-inner">
+              <span class="monogram">ZH</span>
+              <span class="monogram-sub">RUC · DUT</span>
+            </div>
+            <div class="portrait-caption">中国人民大学硕士 · 大连理工大学本科</div>
+          </div>
+          <div class="profile-info">
+            <h3>张恒</h3>
+            <h4>前中央办公厅秘书局副科长、三级主任科员 ｜ 计算机应用技术硕士</h4>
+            <p><span class="label">研究方向：</span>政务数字化、政策研究、AI 应用与算法研究、政府事务与公共事务</p>
+            <p><span class="label">电子邮箱：</span><a href="mailto:zhhengcs@163.com">zhhengcs@163.com</a></p>
+            <p><span class="label">联系电话：</span><a href="tel:+8618201085832">(+86) 182-0108-5832</a></p>
+            <p><span class="label">微信号：</span>zhhengcs</p>
+            <p class="profile-bio">
+              五年中央部委工作经历，塑造了严谨细致的工作作风与高效的沟通协调能力；计算机应用技术硕士背景，
+              让我具备逻辑思维与数据驱动意识。既能理解政府治理逻辑与政策语境，也能与技术团队高效对话，
+              期望成为连接政务需求与技术实现的桥梁型人才。
+            </p>
+            <div class="profile-tags">
+              <span class="tag">公文写作</span><span class="tag">政策研究</span><span class="tag">重大会议组织</span>
+              <span class="tag">跨部门协调</span><span class="tag">Python / C++ / PyTorch</span><span class="tag">AI 大模型应用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 研究方向 -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="feature-head text-center">
+          <h1>研究方向</h1>
+          <p>基于中央部委工作经历与计算机专业背景，聚焦以下四个相互支撑的方向。</p>
+        </div>
+        <div class="card-grid">
+          <article class="research-card">
+            <div class="icon">01</div>
+            <h3>政务数字化与政策产品化</h3>
+            <p>把政策语境与业务需求转译为产品语言，协助技术团队理解政务场景，推动政务需求产品化落地。</p>
+          </article>
+          <article class="research-card">
+            <div class="icon">02</div>
+            <h3>政策研究与文字材料</h3>
+            <p>跟踪宏观政策与行业动态，参与专题调研与报告撰写；独立承担工作总结、领导讲话稿、会议纪要等核心材料。</p>
+          </article>
+          <article class="research-card">
+            <div class="icon">03</div>
+            <h3>AI 应用与算法研究</h3>
+            <p>深度学习在 A 股超短线预测、基于用户点击历史的个性化新闻推荐；熟悉 Python / C++ / PyTorch 与大模型应用。</p>
+          </article>
+          <article class="research-card">
+            <div class="icon">04</div>
+            <h3>政府事务与公共事务</h3>
+            <p>熟悉党政机关运作与中央政策制定逻辑，对接两办、工信、网信、发改等多部委，具备跨部门资源协调能力。</p>
+          </article>
+          <article class="research-card">
+            <div class="icon">05</div>
+            <h3>重大会议与综合保障</h3>
+            <p>参与党的全国代表大会、中央全会、中央经济工作会议等会务组织，熟悉高规格会议流程规范与应急处突。</p>
+          </article>
+          <article class="research-card">
+            <div class="icon">06</div>
+            <h3>数据与逻辑驱动的问题解决</h3>
+            <p>以机器学习、数据库系统与算法设计训练形成的分析能力，支撑调研研判、信息材料撰写与项目推进。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 发布作品 -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="feature-head text-center">
+          <h1>发布作品</h1>
+          <p>以下为简历所列的研究课题与代表性工作成果。</p>
+        </div>
+        <div class="works">
+          <article class="work-item">
+            <div class="work-index">01</div>
+            <div class="work-body">
+              <h3>深度学习在 A 股超短线预测</h3>
+              <div class="work-meta">研究课题 ｜ 中信证券 · 股票销售交易部 ｜ 2018.11 — 2019.02</div>
+              <p>实习期间围绕深度学习方法在 A 股超短线场景中的预测应用开展研究。</p>
+            </div>
+          </article>
+          <article class="work-item">
+            <div class="work-index">02</div>
+            <div class="work-body">
+              <h3>基于用户点击历史的个性化新闻推荐算法研究</h3>
+              <div class="work-meta">研究课题 ｜ 百度 · 人工智能部 ｜ 2018.11 — 2019.02</div>
+              <p>实习期间研究利用用户点击历史建模，实现个性化新闻推荐算法。</p>
+            </div>
+          </article>
+          <article class="work-item">
+            <div class="work-index">03</div>
+            <div class="work-body">
+              <h3>核心文字材料与专题调研报告</h3>
+              <div class="work-meta">代表性文字成果 ｜ 中央办公厅 · 秘书局 ｜ 2020.09 — 2026.04</div>
+              <p>独立承担局年度工作总结、局领导重要讲话稿、党委会会议纪要起草与修改；跟踪宏观政策与行业动态形成信息材料，参与多项专题调研报告撰写。</p>
+            </div>
+          </article>
+          <article class="work-item">
+            <div class="work-index">04</div>
+            <div class="work-body">
+              <h3>国家级重大会议会务与调研保障方案</h3>
+              <div class="work-meta">代表性工作成果 ｜ 中央办公厅 · 秘书局 ｜ 2020.09 — 2026.04</div>
+              <p>参与党的全国代表大会、中央全会、中央经济工作会议等会务组织；累计保障各类调研活动 50 余次，负责方案规划、沟通协调、事前演练与现场材料准备。</p>
+            </div>
+          </article>
+        </div>
+        <div class="note">说明：简历中未列正式发表论文，以上内容均来自简历所载研究课题与工作成果，未作扩充。</div>
+      </div>
+    </section>
+
+    <!-- 工作与教育经历 -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="feature-head text-center">
+          <h1>工作与教育经历</h1>
+          <p>从中央部委到金融机构与互联网 AI 团队，形成复合型视角。</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2020.09 — 2026.04</div>
+            <h3>副科长、三级主任科员</h3>
+            <p class="timeline-org">中央办公厅 · 秘书局</p>
+            <ul>
+              <li><strong>公文起草与政策研究：</strong>独立承担局年度工作总结、局领导重要讲话稿、党委会会议纪要等核心材料的起草与修改；跟踪研究宏观政策与行业动态，形成信息材料，参与多项专题调研报告撰写。</li>
+              <li><strong>重大会议活动组织协调：</strong>参与党的全国代表大会、中央全会、中央经济工作会议等国家级重大会议会务组织，负责材料准备、议程衔接与现场协调。</li>
+              <li><strong>跨部门沟通与资源协调：</strong>日常对接两办、工业和信息化部、中央网信办、国家发改委、最高检、公安部、金融监管总局等多个部委，统筹各方资源推进任务落地。</li>
+              <li><strong>领导服务与综合保障：</strong>负责领导调研活动全流程保障，累计保障各类调研活动 50 余次；具备较强的保密意识、抗压能力与应急处突能力。</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2018.11 — 2019.02</div>
+            <h3>实习生</h3>
+            <p class="timeline-org">中信证券 · 股票销售交易部 ／ 百度 · 人工智能部</p>
+            <ul>
+              <li>研究课题：深度学习在 A 股超短线预测。</li>
+              <li>研究课题：基于用户点击历史的个性化新闻推荐算法研究。</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2017.09 — 2020.07</div>
+            <h3>学术硕士 · 计算机应用技术</h3>
+            <p class="timeline-org">中国人民大学 · 信息学院</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2013.09 — 2017.07</div>
+            <h3>本科 · 计算机科学与技术</h3>
+            <p class="timeline-org">大连理工大学 · 计算机学院</p>
+          </article>
+        </div>
+        <div class="sub-block">
+          <h3>技能、证书与获奖</h3>
+          <p>核心课程：机器学习、数据库系统、算法设计与分析、操作系统、计算机网络。</p>
+          <p>技术工具：Python / C++ / PyTorch，具备 AI 大模型应用理解与落地能力。</p>
+          <p>语言与资格：英语 CET6；证券从业资格；基金从业资格。</p>
+          <ul>
+            <li>中国人民大学硕士生一等奖学金（2017.09）</li>
+            <li>大连理工大学优秀毕业生（2017.06）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section class="contact-area" id="contact">
+      <div class="container">
+        <div class="feature-head text-center">
+          <h1>联系我</h1>
+          <p>如果你正在寻找既懂政务语境、又能与技术团队对接的人，欢迎联系。</p>
+        </div>
+        <div class="contact-panel">
+          <h2>期待与你聊聊</h2>
+          <p>政府事务 / 公共事务 / 政务数字化 / 政策研究 —— 欢迎就合作与交流来信。</p>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="k">电子邮箱</span>
+              <span class="v"><a href="mailto:zhhengcs@163.com">zhhengcs@163.com</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="k">联系电话</span>
+              <span class="v"><a href="tel:+8618201085832">(+86) 182-0108-5832</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="k">微信号</span>
+              <span class="v">zhhengcs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright 2026. All Rights Reserved by 张恒. ｜ 页面风格参考中国人民大学高瓴人工智能学院 AI Box 小组站点</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+        });
+      }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+      sections.forEach(function (s) { observer.observe(s); });
+    })();
+  </script>
+</body>
+</html>
